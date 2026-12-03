@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLB Tin Học</title>
+    <link rel="icon" type="image/x-icon" href="./favicon-package/favicon.ico">
+    <link rel="icon" type="image/png" sizes="96x96" href="./favicon-package/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-package/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-package/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./favicon-package/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#173a6e">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="site-header sticky-top" id="mainNavbar">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand brand" href="#home">
+                    <svg class="brand-logo" viewBox="0 0 162 145" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="lgNavA" x1="0" x2="1">
+                                <stop offset="0" stop-color="#2d8bc9" />
+                                <stop offset="1" stop-color="#253f85" />
+                            </linearGradient>
+                            <linearGradient id="lgNavB" x1="0" x2="1">
+                                <stop offset="0" stop-color="#253f85" />
+                                <stop offset="1" stop-color="#2d8bc9" />
+                            </linearGradient>
+                        </defs>
+                        <path fill="url(#lgNavA)" d="M8 8H138V40H122V25H25V120H122V100H138V137H8Z" />
+                        <path fill="url(#lgNavB)" d="M45 40H156L150 55H39Z" />
+                        <path fill="#253f85"
+                            d="M74 55H92L70 108H52ZM112 62H126L108 108H94ZM104 80H152L148 90H100ZM140 80H153L138 108H124Z" />
+                        <path fill="#2d6fb0"
+                            d="M140 64h6l-2 4h-6ZM148 64h6l-2 4h-6ZM156 64h5l-2 4h-5ZM137 70h6l-2 4h-6ZM145 70h6l-2 4h-6Z" />
+                    </svg>
+                    CLB Tin Học<small>.NTU</small>
+                </a>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Mở menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMenu">
+                    <div class="navbar-nav mx-auto gap-lg-4" id="mainNav">
+                        <a class="nav-link active" aria-current="page" href="#home">Trang chủ</a>
+                        <a class="nav-link" href="#member">Giới thiệu</a>
+                        <a class="nav-link" href="#activities">Hoạt động</a>
+                        <a class="nav-link" href="#contact">Liên hệ</a>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="https://www.facebook.com/groups/638260443007230/user/61565892073367"
+                            class="social-circle" style="background-color: #3b5998;" aria-label="Facebook"
+                            target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
+                        <a href="https://www.youtube.com/@InfoTechNTU" class="social-circle"
+                            style="background-color: #ee5f55;" aria-label="Youtube" target="_blank" rel="noopener"><i
+                                class="bi bi-youtube"></i></a>
+                        <a href="mailto:clbtinhoc.kcntt@ntu.edu.vn" class="social-circle"
+                            style="background-color: #616161;" aria-label="Email"><i
+                                class="bi bi-envelope-fill"></i></a>
+                        <a href="https://github.com/InfoTech-NTU" class="social-circle"
+                            style="background-color: #000000;" aria-label="GitHub">
+                            <i class="bi bi-github"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ================= HERO (tối) ================= -->
+        <section class="hero" id="home">
+            <!-- Nền vẽ bằng SVG/CSS (theo banner CLB) -->
+            <div class="hero-bg" aria-hidden="true">
+                <!-- Mảng navy góc trên trái -->
+                <svg class="hb-tl" viewBox="0 0 600 220">
+                    <defs>
+                        <pattern id="dotsPinkTL" width="22" height="22" patternUnits="userSpaceOnUse">
+                            <circle cx="11" cy="11" r="2" fill="#e8418c" />
+                        </pattern>
+                        <clipPath id="clipTL">
+                            <path d="M0 0H470C400 45 290 78 190 90C110 100 45 118 0 145Z" />
+                        </clipPath>
+                    </defs>
+                    <path d="M0 0H600C520 60 400 100 280 118C170 134 70 160 0 200Z" fill="#1d4380" />
+                    <path d="M0 0H470C400 45 290 78 190 90C110 100 45 118 0 145Z" fill="#0f2850" />
+                    <rect x="40" y="0" width="300" height="90" fill="url(#dotsPinkTL)" clip-path="url(#clipTL)" />
+                    <circle cx="60" cy="130" r="4" fill="#fff" />
+                    <circle cx="150" cy="70" r="3" fill="#fff" />
+                    <circle cx="250" cy="38" r="3" fill="#fff" />
+                </svg>
+
+                <!-- Halftone + vòng cung góc trên phải -->
+                <div class="halftone ht-tr"></div>
+                <span class="ring ring-tr-navy"></span>
+                <span class="ring ring-tr-pink"></span>
+
+                <!-- Halftone + vòng tròn hồng bên trái -->
+                <div class="halftone ht-bl"></div>
+                <span class="ring ring-bl"></span>
+                <span class="ring ring-mid d-none d-lg-block"></span>
+
+                <!-- Mảng navy góc dưới phải -->
+                <svg class="hb-br" viewBox="0 0 800 520">
+                    <defs>
+                        <pattern id="dotsBR" width="24" height="24" patternUnits="userSpaceOnUse">
+                            <circle cx="12" cy="12" r="2" fill="#e8418c" />
+                        </pattern>
+                        <pattern id="dotsBRw" width="48" height="48" patternUnits="userSpaceOnUse">
+                            <circle cx="12" cy="36" r="2.2" fill="#fff" />
+                        </pattern>
+                        <clipPath id="clipBR">
+                            <path d="M800 140C690 170 590 240 520 330C460 410 380 480 300 520H800Z" />
+                        </clipPath>
+                    </defs>
+                    <path d="M800 60C650 90 520 170 430 280C360 370 260 460 150 520H800Z" fill="#1d4380" />
+                    <path d="M800 140C690 170 590 240 520 330C460 410 380 480 300 520H800Z" fill="#0f2850" />
+                    <rect x="480" y="200" width="320" height="320" fill="url(#dotsBR)" clip-path="url(#clipBR)" />
+                    <rect x="480" y="200" width="320" height="320" fill="url(#dotsBRw)" clip-path="url(#clipBR)" />
+                </svg>
+
+                <!-- Đường cong mảnh -->
+                <svg class="hb-lines" viewBox="0 0 1440 800" preserveAspectRatio="none">
+                    <path d="M0 260C220 200 420 110 640 0" />
+                    <path d="M540 800C780 610 1080 440 1440 400" class="light" />
+                </svg>
+
+                <span class="hb-plus">+</span>
+                <span class="hb-dot"></span>
+            </div>
+
+            <div class="container position-relative">
+                <div class="row align-items-center g-5">
+                    <div class="col-12 col-lg-6">
+                        <div class="hero-logo reveal">
+                            <svg viewBox="0 0 162 145" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="lgHeroA" x1="0" x2="1">
+                                        <stop offset="0" stop-color="#9fdcff" />
+                                        <stop offset="1" stop-color="#ffffff" />
+                                    </linearGradient>
+                                    <linearGradient id="lgHeroB" x1="0" x2="1">
+                                        <stop offset="0" stop-color="#ffffff" />
+                                        <stop offset="1" stop-color="#7cc8ff" />
+                                    </linearGradient>
+                                </defs>
+                                <path fill="url(#lgHeroA)" d="M8 8H138V40H122V25H25V120H122V100H138V137H8Z" />
+                                <path fill="url(#lgHeroB)" d="M45 40H156L150 55H39Z" />
+                                <path fill="#ffffff"
+                                    d="M74 55H92L70 108H52ZM112 62H126L108 108H94ZM104 80H152L148 90H100ZM140 80H153L138 108H124Z" />
+                                <path fill="#7cc8ff"
+                                    d="M140 64h6l-2 4h-6ZM148 64h6l-2 4h-6ZM156 64h5l-2 4h-5ZM137 70h6l-2 4h-6ZM145 70h6l-2 4h-6Z" />
+                            </svg>
+                            <div>
+                                <strong>CLB Tin Học</strong>
+                                <span><span class="dot"></span>Khoa Công nghệ Thông tin — Đại học Nha Trang</span>
+                            </div>
+                        </div>
+                        <h1 class="hero-title reveal d1">Nơi bắt đầu từ những <span class="hl">dòng code</span>
+                            cơ&nbsp;bản.</h1>
+                        <p class="hero-sub reveal d2">
+                            Câu lạc bộ tin học là câu lạc bộ học thuật trực thuộc Khoa Công nghệ Thông tin — Đại học Nha
+                            Trang, hỗ trợ học kiến thức và giúp sinh viên mới làm quen với chuyên ngành.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3 reveal d3">
+                            <a href="#contact" class="btn-accent">Tham gia ngay <i class="bi bi-arrow-right"></i></a>
+                            <a href="#activities" class="btn-ghost"><i class="bi bi-grid"></i> Xem hoạt động</a>
+                        </div>
+                    </div>
+                    
+                    <!-- terminal -->
+                    <div class="col-12 col-lg-6 reveal d2">
+                        <div class="editor-wrap">
+                            <span class="shape shape-dots"></span>
+                            <div class="code-window">
+                                <div class="code-bar d-flex align-items-center justify-content-between px-3 py-2">
+                                    <div class="d-flex gap-2">
+                                        <span class="rounded-circle"
+                                            style="width:11px;height:11px;background:#ff5f56"></span>
+                                        <span class="rounded-circle"
+                                            style="width:11px;height:11px;background:#ffbd2e"></span>
+                                        <span class="rounded-circle"
+                                            style="width:11px;height:11px;background:#27c93f"></span>
+                                    </div>
+                                    <div class="d-flex" role="group">
+                                        <button type="button" class="btn tab-btn active"
+                                            onclick="switchLang('py', this)">welcome.py</button>
+                                        <button type="button" class="btn tab-btn"
+                                            onclick="switchLang('cpp', this)">main.cpp</button>
+                                        <button type="button" class="btn tab-btn"
+                                            onclick="switchLang('js', this)">app.js</button>
+                                    </div>
+                                    <button onclick="runCode()" class="run-btn d-flex align-items-center gap-1">
+                                        <i class="bi bi-play-fill"></i> Run
+                                    </button>
+                                </div>
+
+                                <div class="code-body p-4 font-monospace">
+                                    <!-- Python -->
+                                    <div id="code-py">
+                                        <div class="text-secondary fst-italic"># Nhập tên của bạn vào dấu ngoặc kép và
+                                            bấm Run!</div>
+                                        <div class="mt-2"><span style="color:#c678dd">def</span> <span
+                                                style="color:#61afef">join_club</span>(student_name):</div>
+                                        <div class="ps-4"><span style="color:#e06c75">major</span> = <span
+                                                style="color:#98c379">"CNTT - ĐH Nha Trang"</span></div>
+                                        <div class="ps-4"><span style="color:#c678dd">return</span> <span
+                                                style="color:#98c379">f"Xin chào {student_name} đến với CLB Tin
+                                                Học!"</span></div>
+                                        <div class="mt-2"><span style="color:#61afef">print</span>(join_club(<span
+                                                style="color:#98c379">"</span><span contenteditable="true"
+                                                class="student-input px-1">Tân Sinh Viên</span><span
+                                                style="color:#98c379">"</span>))</div>
+                                    </div>
+                                    <!-- C++ -->
+                                    <div id="code-cpp" class="d-none">
+                                        <div class="text-secondary fst-italic">// Nhập tên của bạn và bấm Run để biên
+                                            dịch!</div>
+                                        <div><span style="color:#c678dd">#include</span> <span
+                                                style="color:#98c379">&lt;iostream&gt;</span></div>
+                                        <div class="mt-1"><span style="color:#e5c07b">int</span> <span
+                                                style="color:#61afef">main</span>() {</div>
+                                        <div class="ps-4">std::string name = <span style="color:#98c379">"</span><span
+                                                contenteditable="true" class="student-input px-1">Tân Sinh
+                                                Viên</span><span style="color:#98c379">"</span>;</div>
+                                        <div class="ps-4">std::cout &lt;&lt; <span style="color:#98c379">"Welcome
+                                                "</span> &lt;&lt; name &lt;&lt; <span style="color:#98c379">" to IT Club
+                                                NTU!"</span>;</div>
+                                        <div class="ps-4"><span style="color:#c678dd">return</span> 0;</div>
+                                        <div>}</div>
+                                    </div>
+                                    <!-- JavaScript -->
+                                    <div id="code-js" class="d-none">
+                                        <div class="text-secondary fst-italic">// Sửa tên bên dưới rồi bấm Run nhé</div>
+                                        <div class="mt-2"><span style="color:#c678dd">const</span> <span
+                                                style="color:#61afef">welcome</span> = (member) =&gt; {</div>
+                                        <div class="ps-4"><span style="color:#c678dd">return</span> <span
+                                                style="color:#98c379">`🚀 Sẵn sàng bùng nổ cùng ${member} tại CLB Tin
+                                                Học!`</span>;</div>
+                                        <div>};</div>
+                                        <div class="mt-2">console.<span style="color:#61afef">log</span>(welcome(<span
+                                                style="color:#98c379">"</span><span contenteditable="true"
+                                                class="student-input px-1">Tân Sinh Viên</span><span
+                                                style="color:#98c379">"</span>));</div>
+                                    </div>
+                                </div>
+
+                                <div class="terminal px-4 py-3 font-monospace" id="terminal">
+                                    <div class="d-flex justify-content-between text-secondary mb-1"
+                                        style="font-size:.7rem">
+                                        <span>TERMINAL</span>
+                                        <span id="exec-time">Ready</span>
+                                    </div>
+                                    <div id="terminal-output" class="term-out" aria-live="polite">
+                                        <div class="t-ok">&gt; Nhấn nút "Run" ở góc trên để chạy thử chương trình...
+                                        </div>
+                                        <div class="t-muted">&gt; Hoặc gõ <span class="t-warn">help</span> bên dưới để
+                                            khám phá CLB 👇</div>
+                                    </div>
+                                    <label class="term-input-row">
+                                        <span class="term-prompt">clb@ntu:~$</span>
+                                        <input id="term-input" type="text" autocomplete="off" spellcheck="false"
+                                            aria-label="Gõ lệnh vào terminal" placeholder="gõ help rồi Enter">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slogan: 1 dòng, mờ nhẹ, nằm riêng dưới nội dung -->
+                <div class="hero-slogan reveal d3"><span class="slogan-box">Sẻ chia kiến thức — Kết nối đam mê</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= GIỚI THIỆU NHANH (sáng) ================= -->
+        <section class="intro section-pad pt-4 pt-lg-5">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-12 col-lg-6 reveal">
+                        <span class="eyebrow on-light">Về chúng mình</span>
+                        <h2 class="section-title mb-3">Nơi sinh viên CNTT học hỏi và lớn lên cùng nhau.</h2>
+                        <p class="lead-text mb-0">
+                            CLB Tin Học là sân chơi học thuật của Khoa Công nghệ thông tin — Đại học Nha Trang. Chúng
+                            mình tổ chức lớp học định kỳ, cuộc thi lập trình và các buổi seminar để giúp bạn vững nền
+                            tảng và tự tin với chuyên ngành.
+                        </p>
+                    </div>
+                    <div class="col-12 col-lg-6 reveal d1">
+                        <div class="tech-grid">
+                            <div class="tech-item"><i class="bi bi-braces"></i>C / C++</div>
+                            <div class="tech-item"><i class="bi bi-filetype-py"></i>Python</div>
+                            <div class="tech-item"><i class="bi bi-diagram-3"></i>Thuật toán</div>
+                            <div class="tech-item"><i class="bi bi-git"></i>Git</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= THÀNH VIÊN (tối) ================= -->
+        <section class="about on-dark section-pad" id="member">
+            <span class="shape shape-dots"></span>
+            <div class="container position-relative">
+                <div class="row align-items-center g-5">
+                    <div class="col-12 col-lg-5 reveal">
+                        <span class="eyebrow">Giới thiệu</span>
+                        <h2 class="section-title mb-3">Đội ngũ trẻ, nhiệt huyết và luôn sẵn lòng chia sẻ.</h2>
+                        <p class="lead-text mb-4">
+                            Ban chủ nhiệm cùng hai ban chuyên môn Kỹ thuật &amp; Truyền thông.
+                        </p>
+                        <div class="leader">
+                            <span class="leader-icon"><i class="bi bi-person-badge-fill"></i></span>
+                            <div><small>Chủ nhiệm CLB</small><strong>Nguyễn Hạnh Quyên</strong></div>
+                        </div>
+                        <div class="leader">
+                            <span class="leader-icon"><i class="bi bi-person-check-fill"></i></span>
+                            <div><small>Phó chủ nhiệm</small><strong>Phạm Minh Quang</strong></div>
+                        </div>
+                        <div class="leader">
+                            <span class="leader-icon"><i class="bi bi-code-square"></i></span>
+                            <div><small>Ban chuyên môn</small><strong>Kỹ thuật • Truyền thông</strong></div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-7 reveal d1">
+                        <div class="photo-stack">
+                            <div class="photo-main"><img src="./images/gioithieu1.png" alt="Thành viên CLB Tin Học">
+                            </div>
+                            <div class="photo-sub"><img src="./images/gioithieu2.jpg" alt="Hoạt động của CLB"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VIDEO GIỚI THIỆU (sáng, chấm bi) ================= -->
+        <section class="video-section section-pad" id="video">
+            <div class="container position-relative">
+                <div class="text-center mb-5">
+                    <span class="eyebrow on-light reveal">Video giới thiệu</span>
+                    <h2 class="section-title mx-auto reveal d1" style="max-width: 760px;">
+                        Khám phá CLB Tin Học qua những thước phim
+                    </h2>
+                </div>
+
+                <div class="video-wrap reveal d2">
+                    <span class="video-ring"></span>
+                    <span class="video-dots"></span>
+                    <!-- Muốn đổi video: thay cả thẻ <iframe> bằng mã nhúng mới lấy từ YouTube (Chia sẻ → Nhúng) -->
+                    <div class="video-frame is-playing">
+                        <iframe src="https://www.youtube.com/embed/2e8-PZ4S34w?si=BzchoW73VDY2PAqX"
+                            title="Video giới thiệu CLB Tin Học"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HOẠT ĐỘNG (xám nhạt) ================= -->
+        <section class="activities section-pad" id="activities">
+            <div class="container position-relative">
+                <div class="row g-4">
+                    <div class="col-12 reveal">
+                        <div class="section-head">
+                            <div>
+                                <span class="eyebrow on-light">Chúng mình làm gì</span>
+                                <h2 class="section-title mb-3">Hoạt động &amp; Sự kiện</h2>
+                                <p class="lead-text mb-0">
+                                    Các lớp học thuật định kỳ được tổ chức hàng tuần nhằm củng cố nền tảng và nâng cao
+                                    tư duy lập trình cho sinh viên.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lớp học (gộp Cơ sở + Kỹ thuật) với slide ảnh -->
+                    <div class="col-12 reveal d1">
+                        <article class="act-card act-card-wide">
+                            <div class="row g-0 h-100">
+                                <div class="col-12 col-md-6">
+                                    <!--
+                                        SLIDE ẢNH: muốn thêm ảnh, copy thêm một khối <div class="carousel-item">...</div>
+                                        và một nút <button data-bs-slide-to="..."> tương ứng trong carousel-indicators.
+                                    -->
+                                    <div id="classSlider" class="carousel slide carousel-fade act-slider h-100"
+                                        data-bs-ride="carousel" data-bs-interval="3500">
+                                        <div class="carousel-indicators">
+                                            <button type="button" data-bs-target="#classSlider" data-bs-slide-to="0"
+                                                class="active" aria-current="true" aria-label="Ảnh 1"></button>
+                                            <button type="button" data-bs-target="#classSlider" data-bs-slide-to="1"
+                                                aria-label="Ảnh 2"></button>
+                                            <button type="button" data-bs-target="#classSlider" data-bs-slide-to="2"
+                                                aria-label="Ảnh 3"></button>
+                                            <button type="button" data-bs-target="#classSlider" data-bs-slide-to="3"
+                                                aria-label="Ảnh 4"></button>
+                                            <button type="button" data-bs-target="#classSlider" data-bs-slide-to="4"
+                                                aria-label="Ảnh 5"></button>
+                                            <button type="button" data-bs-target="#classSlider" data-bs-slide-to="5"
+                                                aria-label="Ảnh 6"></button>
+                                        </div>
+                                        <div class="carousel-inner h-100">
+                                            <div class="carousel-item active h-100">
+                                                <img src="./images/lop_hoc_lap_trinh/slide1.jpg"
+                                                    alt="Buổi học lập trình tại CLB">
+                                            </div>
+                                            <div class="carousel-item h-100">
+                                                <img src="./images/lop_hoc_lap_trinh/slide2.jpg"
+                                                    alt="Sinh viên tham gia lớp học CLB" loading="lazy">
+                                            </div>
+                                            <div class="carousel-item h-100">
+                                                <img src="./images/lop_hoc_lap_trinh/slide3.jpg"
+                                                    alt="Buổi học lập trình tại CLB" loading="lazy">
+                                            </div>
+                                            <div class="carousel-item h-100">
+                                                <img src="./images/lop_hoc_lap_trinh/slide4.jpg"
+                                                    alt="Sinh viên tham gia lớp học CLB" loading="lazy">
+                                            </div>
+                                            <div class="carousel-item h-100">
+                                                <img src="./images/lop_hoc_lap_trinh/slide5.jpg"
+                                                    alt="Buổi học lập trình tại CLB" loading="lazy">
+                                            </div>
+                                            <div class="carousel-item h-100">
+                                                <img src="./images/lop_hoc_lap_trinh/slide6.jpg"
+                                                    alt="Sinh viên tham gia lớp học CLB" loading="lazy">
+                                            </div>
+                                        </div>
+                                        <button class="carousel-control-prev" type="button"
+                                            data-bs-target="#classSlider" data-bs-slide="prev" aria-label="Ảnh trước">
+                                            <i class="bi bi-chevron-left"></i>
+                                        </button>
+                                        <button class="carousel-control-next" type="button"
+                                            data-bs-target="#classSlider" data-bs-slide="next" aria-label="Ảnh sau">
+                                            <i class="bi bi-chevron-right"></i>
+                                        </button>
+                                        <span class="act-tag">18:30 – 20:30</span>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <div class="act-body">
+                                        <div class="d-flex align-items-start justify-content-between gap-3 mb-2">
+                                            <h3 class="mb-0">Lớp Học Lập Trình</h3>
+                                            <span class="num-sm">01</span>
+                                        </div>
+                                        <div class="class-item">
+                                            <i class="bi bi-terminal"></i>
+                                            <div>
+                                                <h4>Cơ Sở Lập Trình</h4>
+                                                <p>Dành cho sinh viên năm nhất hoặc người mới bắt đầu, củng cố tư duy
+                                                    logic, cấu trúc điều khiển và cú pháp cốt lõi bằng C/C++.</p>
+                                            </div>
+                                        </div>
+                                        <div class="class-item">
+                                            <i class="bi bi-diagram-3"></i>
+                                            <div>
+                                                <h4>Kỹ Thuật Lập Trình</h4>
+                                                <p>Các kỹ thuật đệ quy, đọc ghi file, chia để trị, quay lui, tham lam
+                                                    và quy hoạch động.</p>
+                                            </div>
+                                        </div>
+                                        <div class="act-meta mt-auto">
+                                            <span><i class="bi bi-calendar-event"></i>1 ngày / tuần mỗi lớp</span>
+                                            <span><i class="bi bi-geo-alt"></i>Tại NDN</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4 reveal">
+                        <article class="act-card">
+                            <!-- Slide ảnh Thi IoT: thêm ảnh bằng cách copy thêm khối carousel-item -->
+                            <div id="iotSlider" class="carousel slide carousel-fade act-slider act-slider-top"
+                                data-bs-ride="carousel" data-bs-interval="4300">
+                                <div class="carousel-indicators">
+                                    <button type="button" data-bs-target="#iotSlider" data-bs-slide-to="0"
+                                        class="active" aria-current="true" aria-label="Ảnh 1"></button>
+                                    <button type="button" data-bs-target="#iotSlider" data-bs-slide-to="1"
+                                        aria-label="Ảnh 2"></button>
+                                    <button type="button" data-bs-target="#iotSlider" data-bs-slide-to="2"
+                                        aria-label="Ảnh 3"></button>
+                                </div>
+                                <div class="carousel-inner h-100">
+                                    <div class="carousel-item active h-100">
+                                        <img src="./images/iot/slide1.jpg" alt="Cuộc thi IoT của CLB">
+                                    </div>
+                                    <div class="carousel-item h-100">
+                                        <img src="./images/iot/slide2.jpg" alt="Thí sinh tham gia thi IoT"
+                                            loading="lazy">
+                                    </div>
+                                    <div class="carousel-item h-100">
+                                        <img src="./images/iot/slide3.jpg" alt="Sản phẩm IoT dự thi" loading="lazy">
+                                    </div>
+                                </div>
+                                <span class="act-tag">Phần cứng &amp; nhúng</span>
+                                <span class="slide-num">02</span>
+                            </div>
+                            <div class="act-body">
+                                <h3>Thi IoT</h3>
+                                <p>Sân chơi kết hợp phần cứng và lập trình, nơi sinh viên thiết kế thiết bị thông minh
+                                    với cảm biến, vi điều khiển để giải quyết bài toán thực tế.</p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4 reveal d1">
+                        <article class="act-card">
+                            <!-- Slide ảnh Thi Lập Trình: thêm ảnh bằng cách copy thêm khối carousel-item -->
+                            <div id="contestSlider" class="carousel slide carousel-fade act-slider act-slider-top"
+                                data-bs-ride="carousel" data-bs-interval="4000">
+                                <div class="carousel-indicators">
+                                    <button type="button" data-bs-target="#contestSlider" data-bs-slide-to="0"
+                                        class="active" aria-current="true" aria-label="Ảnh 1"></button>
+                                    <button type="button" data-bs-target="#contestSlider" data-bs-slide-to="1"
+                                        aria-label="Ảnh 2"></button>
+                                    <button type="button" data-bs-target="#contestSlider" data-bs-slide-to="2"
+                                        aria-label="Ảnh 3"></button>
+                                    <button type="button" data-bs-target="#contestSlider" data-bs-slide-to="3"
+                                        aria-label="Ảnh 4"></button>
+                                </div>
+                                <div class="carousel-inner h-100">
+                                    <div class="carousel-item active h-100">
+                                        <img src="./images/thi_lap_trinh/slide1.jpg" alt="Cuộc thi lập trình của CLB">
+                                    </div>
+                                    <div class="carousel-item h-100">
+                                        <img src="./images/thi_lap_trinh/slide2.jpg" alt="Thí sinh tham gia cuộc thi"
+                                            loading="lazy">
+                                    </div>
+                                    <div class="carousel-item h-100">
+                                        <img src="./images/thi_lap_trinh/slide3.jpg" alt="Cuộc thi lập trình của CLB"
+                                            loading="lazy">
+                                    </div>
+                                    <div class="carousel-item h-100">
+                                        <img src="./images/thi_lap_trinh/slide4.jpg" alt="Thí sinh tham gia cuộc thi"
+                                            loading="lazy">
+                                    </div>
+                                </div>
+                                <span class="act-tag">Sân chơi trí tuệ</span>
+                                <span class="slide-num">03</span>
+                            </div>
+                            <div class="act-body">
+                                <h3>Thi Lập Trình</h3>
+                                <p>Tổ chức các cuộc thi lập trình, giúp sinh viên rèn luyện bản lĩnh phòng thi và tư duy
+                                    giải quyết bài toán dưới áp lực thời gian.</p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4 reveal d2">
+                        <article class="act-card">
+                            <!-- Slide ảnh Seminar: thêm ảnh bằng cách copy thêm khối carousel-item -->
+                            <div id="seminarSlider" class="carousel slide carousel-fade act-slider act-slider-top"
+                                data-bs-ride="carousel" data-bs-interval="4600">
+                                <div class="carousel-indicators">
+                                    <button type="button" data-bs-target="#seminarSlider" data-bs-slide-to="0"
+                                        class="active" aria-current="true" aria-label="Ảnh 1"></button>
+                                    <button type="button" data-bs-target="#seminarSlider" data-bs-slide-to="1"
+                                        aria-label="Ảnh 2"></button>
+                                    <button type="button" data-bs-target="#seminarSlider" data-bs-slide-to="2"
+                                        aria-label="Ảnh 3"></button>
+                                </div>
+                                <div class="carousel-inner h-100">
+                                    <div class="carousel-item active h-100">
+                                        <img src="./images/seminar/slide1.jpg" alt="Buổi seminar của CLB">
+                                    </div>
+                                    <div class="carousel-item h-100">
+                                        <img src="./images/seminar/slide2.jpg" alt="Workshop chuyên đề" loading="lazy">
+                                    </div>
+                                    <div class="carousel-item h-100">
+                                        <img src="./images/seminar/slide3.jpg" alt="Buổi seminar của CLB"
+                                            loading="lazy">
+                                    </div>
+                                </div>
+                                <span class="act-tag">Công nghệ mới</span>
+                                <span class="slide-num">04</span>
+                            </div>
+                            <div class="act-body">
+                                <h3>Seminar &amp; Workshop</h3>
+                                <p>Cầu nối giữa sinh viên với giảng viên, cựu sinh viên thông qua các buổi chia sẻ
+                                    chuyên
+                                    sâu về công nghệ thực tế và kỹ năng mềm.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CARD ĐÈ ẢNH (sáng) ================= -->
+        <section class="overlap section-pad">
+            <div class="container">
+                <div class="row g-0 align-items-stretch overlap-box">
+                    <div class="col-12 col-lg-6 reveal">
+                        <div class="overlap-card on-dark">
+                            <h2>Tham gia CLB, bạn sẽ nhận được gì?</h2>
+                            <ul>
+                                <li><i class="bi bi-check2-square"></i>Mở rộng kiến thức nền tảng lẫn nâng cao</li>
+                                <li><i class="bi bi-check2-square"></i>Được hỗ trợ trau dồi đồ án môn học</li>
+                                <li><i class="bi bi-check2-square"></i>Rèn luyện kỹ năng viết code chuẩn mực</li>
+                                <li><i class="bi bi-check2-square"></i>Kết nối bạn bè cùng chí hướng</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 reveal d1">
+                        <div class="overlap-img"><img src="./images/gioithieu1.png" alt="Sinh hoạt CLB Tin Học"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CTA (tối, ảnh nền) ================= -->
+        <section class="cta section-pad" id="contact">
+            <i class="bi bi-code-slash shape shape-code d-none d-lg-block"></i>
+            <div class="container position-relative">
+                <div style="max-width: 680px;" class="reveal">
+                    <span class="eyebrow">Tuyển thành viên</span>
+                    <h2 class="cta-title">Sẵn sàng đồng hành cùng <span class="hl">CLB Tin Học NTU?</span></h2>
+                    <p class="lead-text mb-4" style="color: rgba(255,255,255,.82)">
+                        Mở rộng kiến thức, trau dồi đồ án môn học, rèn luyện kỹ năng viết code chuẩn mực và kết nối
+                        bạn bè cùng chí hướng ngay hôm nay.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="https://www.facebook.com/groups/638260443007230/user/61565892073367"
+                            class="btn-accent"><i class="bi bi-facebook"></i> Facebook Fanpage</a>
+                        <a href="mailto:clbtinhoc.kcntt@ntu.edu.vn" class="btn-ghost"><i class="bi bi-envelope"></i>
+                            clbtinhoc.kcntt@ntu.edu.vn</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+        <div class="container pb-5">
+            <div class="row g-5">
+                <div class="col-12 col-lg-5">
+                    <a href="#home" class="brand text-decoration-none mb-3 d-inline-flex">
+                        <svg class="brand-logo" viewBox="0 0 162 145" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="lgFootA" x1="0" x2="1">
+                                    <stop offset="0" stop-color="#4cb8f5" />
+                                    <stop offset="1" stop-color="#ffffff" />
+                                </linearGradient>
+                            </defs>
+                            <path fill="url(#lgFootA)" d="M8 8H138V40H122V25H25V120H122V100H138V137H8Z" />
+                            <path fill="#ffffff"
+                                d="M45 40H156L150 55H39ZM74 55H92L70 108H52ZM112 62H126L108 108H94ZM104 80H152L148 90H100ZM140 80H153L138 108H124Z" />
+                            <path fill="#4cb8f5"
+                                d="M140 64h6l-2 4h-6ZM148 64h6l-2 4h-6ZM156 64h5l-2 4h-5ZM137 70h6l-2 4h-6ZM145 70h6l-2 4h-6Z" />
+                        </svg>
+                        CLB Tin Học
+                    </a>
+                    <p style="line-height:1.7; max-width: 380px;">Câu lạc bộ học thuật trực thuộc Khoa Công nghệ thông
+                        tin — Đại học Nha Trang.</p>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h6>Điều hướng</h6>
+                    <ul class="list-unstyled footer-links mb-0">
+                        <li><a href="#home">Trang chủ</a></li>
+                        <li><a href="#member">Giới thiệu</a></li>
+                        <li><a href="#activities">Hoạt động</a></li>
+                        <li><a href="#contact">Liên hệ</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-4">
+                    <h6>Liên hệ</h6>
+                    <p class="mb-4"><i class="bi bi-envelope me-2 text-accent"></i><a
+                            href="mailto:clbtinhoc.kcntt@ntu.edu.vn" class="footer-mail">clbtinhoc.kcntt@ntu.edu.vn</a>
+                    </p>
+                    <div class="social d-flex gap-2">
+                        <a href="https://www.facebook.com/groups/638260443007230/user/61565892073367"
+                            aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="https://www.youtube.com/@InfoTechNTU" aria-label="Youtube"><i
+                                class="bi bi-youtube"></i></a>
+                        <a href="mailto:clbtinhoc.kcntt@ntu.edu.vn" aria-label="Email"><i
+                                class="bi bi-envelope-fill"></i></a>
+                        <a href="https://github.com/InfoTech-NTU" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom py-4">
+            <div class="container text-center">© 2026 CLB Tin Học — Đại học Nha Trang</div>
+        </div>
+    </footer>
+
+    <!-- Thông báo khi bấm email -->
+    <div class="mail-toast" id="mailToast" role="status" aria-live="polite">
+        <i class="bi bi-clipboard-check"></i>
+        <div class="mail-toast-text">
+            <strong>Đã sao chép email</strong>
+            <span class="mail-toast-addr"></span>
+        </div>
+        <a class="mail-toast-gmail" href="#" target="_blank" rel="noopener">Mở Gmail</a>
+        <button type="button" class="mail-toast-close" aria-label="Đóng"><i class="bi bi-x-lg"></i></button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+    <script>
+        // Hiệu ứng xuất hiện khi cuộn
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+        // Menu: tự đổi active theo phần đang xem (khi cuộn hoặc bấm)
+        const navLinks = [...document.querySelectorAll("#mainNav .nav-link")];
+        const navSections = navLinks.map((l) => document.querySelector(l.hash));
+        const navMenu = document.getElementById("navMenu");
+        let lockUntil = 0; // tạm khóa khi đang cuộn mượt sau cú bấm, tránh nhấp nháy
+
+        function setActive(link) {
+            navLinks.forEach((l) => {
+                const on = l === link;
+                l.classList.toggle("active", on);
+                on ? l.setAttribute("aria-current", "page") : l.removeAttribute("aria-current");
+            });
+        }
+
+        function updateActive() {
+            if (Date.now() < lockUntil) return;
+            const headerH = document.querySelector(".site-header").offsetHeight;
+            const line = window.scrollY + headerH + window.innerHeight * 0.3;
+            let idx = 0;
+            navSections.forEach((sec, i) => {
+                if (sec && sec.getBoundingClientRect().top + window.scrollY <= line) idx = i;
+            });
+            // Cuộn tới cuối trang thì chọn mục cuối (Liên hệ)
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+                idx = navLinks.length - 1;
+            }
+            setActive(navLinks[idx]);
+        }
+
+        navLinks.forEach((link) => {
+            link.addEventListener("click", () => {
+                setActive(link);
+                lockUntil = Date.now() + 1000;
+                if (navMenu.classList.contains("show")) bootstrap.Collapse.getOrCreateInstance(navMenu).hide();
+            });
+        });
+        window.addEventListener("scroll", updateActive, { passive: true });
+        window.addEventListener("scrollend", () => { lockUntil = 0; updateActive(); });
+        window.addEventListener("resize", updateActive);
+        updateActive();
+
+        // Đổ bóng header khi cuộn
+        const header = document.querySelector(".site-header");
+        const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 10);
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        // Email: máy không có ứng dụng mail thì mailto: không làm gì cả,
+        // nên khi bấm sẽ tự sao chép địa chỉ + hiện nút mở Gmail trên web
+        const mailToast = document.getElementById("mailToast");
+        let mailToastTimer;
+        document.querySelectorAll('a[href^="mailto:"]').forEach((a) => {
+            a.addEventListener("click", () => {
+                const email = a.getAttribute("href").replace("mailto:", "").split("?")[0];
+                if (navigator.clipboard) navigator.clipboard.writeText(email).catch(() => { });
+                mailToast.querySelector(".mail-toast-addr").textContent = email;
+                mailToast.querySelector(".mail-toast-gmail").href =
+                    "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(email);
+                mailToast.classList.add("show");
+                clearTimeout(mailToastTimer);
+                mailToastTimer = setTimeout(() => mailToast.classList.remove("show"), 6000);
+            });
+        });
+        mailToast.querySelector(".mail-toast-close").addEventListener("click", () => mailToast.classList.remove("show"));
+    </script>
+</body>
+
+</html>
