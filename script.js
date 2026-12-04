@@ -149,7 +149,7 @@ const BUILD = {
   py: {
     cmd: "python3 welcome.py",
     steps: ["Kiểm tra cú pháp welcome.py", "Nạp hàm join_club()"],
-    out: (n) => `Xin chào ${n} đến với CLB Tin Học!`,
+    out: (n) => `Xin chào các ${n} đến với CLB Tin Học!`,
   },
   cpp: {
     cmd: "g++ main.cpp -o main && ./main",
@@ -159,7 +159,7 @@ const BUILD = {
   js: {
     cmd: "node app.js",
     steps: ["Resolving modules", "Executing welcome()"],
-    out: (n) => `🚀 Sẵn sàng bùng nổ cùng ${n} tại CLB Tin Học!`,
+    out: (n) => `🚀 Chào mừng các ${n} đến với CLB Tin Học!`,
   },
 };
 
@@ -236,7 +236,7 @@ const COMMANDS = {
   schedule: {
     desc: "Lịch các lớp học",
     run() {
-      tprint("📅 Lịch sinh hoạt (18:30 – 20:30, Phòng Lab CNTT):", "t-white");
+      tprint("📅 Lịch sinh hoạt (18:30 – 20:30, Nhà đa năng):", "t-white");
       tprint("  • Cơ Sở Lập Trình    — 1 buổi/tuần · tư duy logic, C/C++ cơ bản", "t-pre");
       tprint("  • Kỹ Thuật Lập Trình — 1 buổi/tuần · đệ quy, quay lui, QHĐ...", "t-pre");
     },

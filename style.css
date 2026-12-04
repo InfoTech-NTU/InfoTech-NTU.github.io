@@ -153,6 +153,51 @@ h1, h2, h3, .display-title {
 .site-header .nav-link.active { color: var(--navy) !important; }
 .site-header .btn-accent { padding: 10px 20px; font-size: 0.88rem; }
 
+/* Thu nhỏ logo trên màn hình hẹp để logo + nút menu luôn cùng một hàng */
+@media (max-width: 991.98px) {
+    .brand { min-width: 0; margin-right: 8px; }
+}
+@media (max-width: 400px) {
+    .brand { font-size: 1.1rem; gap: 8px; }
+    .brand-logo { width: 34px; }
+}
+
+/* Nút menu (hamburger -> X) */
+.nav-toggle {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    margin-left: auto;
+    flex-shrink: 0;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    transition: border-color .25s, background-color .25s;
+}
+.nav-toggle:hover { border-color: var(--navy); }
+.nav-toggle:focus { box-shadow: none; }
+.nav-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nav-toggle-bar {
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--navy);
+    transition: transform .3s ease, opacity .2s ease, width .3s ease;
+}
+.nav-toggle-bar:nth-child(2) { width: 14px; align-self: center; transform: translateX(3px); }
+.nav-toggle:not(.collapsed) { background: var(--navy); border-color: var(--navy); }
+.nav-toggle:not(.collapsed) .nav-toggle-bar { background: #fff; }
+.nav-toggle:not(.collapsed) .nav-toggle-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle:not(.collapsed) .nav-toggle-bar:nth-child(2) { opacity: 0; transform: translateX(8px); }
+.nav-toggle:not(.collapsed) .nav-toggle-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
 /* ---------- Hero (tối) ---------- */
 .hero {
     --hb-navy: #0f2850;
@@ -833,7 +878,7 @@ h1, h2, h3, .display-title {
 }
 
 /* ---------- Thông báo khi bấm email ---------- */
-.footer-mail { color: inherit; text-decoration: none; border-bottom: 1px dashed rgba(255, 255, 255, 0.35); }
+.footer-mail { color: inherit; text-decoration: none; border-bottom: 1px dashed rgba(255, 255, 255, 0.35); overflow-wrap: anywhere; }
 .footer-mail:hover { color: var(--accent); border-bottom-color: var(--accent); }
 .mail-toast {
     position: fixed;
@@ -872,3 +917,13 @@ h1, h2, h3, .display-title {
 .mail-toast-gmail:hover { background: #fff; color: var(--navy-dark); }
 .mail-toast-close { flex-shrink: 0; background: none; border: 0; color: rgba(255, 255, 255, 0.6); padding: 4px; }
 .mail-toast-close:hover { color: #fff; }
+
+/* ---------- Chống tràn ngang trên màn hình hẹp ---------- */
+@media (max-width: 575.98px) {
+    /* g-5 (3rem) lớn hơn padding container (12px) nên hàng bị lòi ra 2 bên */
+    .row.g-5 { --bs-gutter-x: 1.5rem; }
+}
+@media (max-width: 575.98px) {
+    /* Nút email ở mục Liên hệ: cho xuống dòng thay vì tràn khung */
+    .btn-ghost { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
+}
