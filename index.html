@@ -21,6 +21,7 @@
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="christmas.css">
 </head>
 
 <body>
@@ -732,10 +733,31 @@
         <button type="button" class="mail-toast-close" aria-label="Đóng"><i class="bi bi-x-lg"></i></button>
     </div>
 
+    <!-- Nhạc nền Giáng sinh: đặt file nhạc tại audio/merry-christmas.mp3 -->
+    <audio id="bgMusic" src="./audio/merry-christmas.mp3" loop preload="auto"></audio>
+    <!-- Màn chào Giáng sinh: chỉ hiện khi trình duyệt chặn tự phát nhạc -->
+    <div class="xmas-splash" id="xmasSplash" hidden>
+        <div class="xmas-snow" aria-hidden="true"></div>
+        <div class="xmas-card" role="dialog" aria-modal="true" aria-labelledby="xmasTitle">
+            <span class="xmas-icon" aria-hidden="true">🎄</span>
+            <h2 id="xmasTitle">Merry Christmas!</h2>
+            <p>CLB Tin Học chúc bạn một mùa Giáng sinh an lành và ấm áp.</p>
+            <button type="button" class="btn-accent xmas-enter" id="xmasEnter">
+                <i class="bi bi-music-note-beamed"></i> Vào trang
+            </button>
+            <button type="button" class="xmas-skip" id="xmasSkip">Vào trang không bật nhạc</button>
+        </div>
+    </div>
+    <button type="button" class="music-toggle" id="musicToggle" aria-label="Bật nhạc" aria-pressed="false">
+        <i class="bi bi-music-note-beamed"></i>
+        <span class="music-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
         crossorigin="anonymous"></script>
     <script src="script.js"></script>
+    <script src="christmas.js"></script>
     <script>
         // Hiệu ứng xuất hiện khi cuộn
         const io = new IntersectionObserver((entries) => {
@@ -809,6 +831,64 @@
             });
         });
         mailToast.querySelector(".mail-toast-close").addEventListener("click", () => mailToast.classList.remove("show"));
+
+        // Nhạc nền: tự bật khi vào trang. Trình duyệt chặn tự phát có tiếng cho tới khi
+        // người xem bấm/chạm (cuộn không tính), nên nếu bị chặn thì hiện màn chào để bấm vào.
+        // Người xem đã tắt thì không tự bật lại cho tới khi đóng tab (sessionStorage).
+        const bgMusic = document.getElementById("bgMusic");
+        const musicBtn = document.getElementById("musicToggle");
+        bgMusic.volume = 0.4;
+
+        function syncMusicBtn() {
+            const playing = !bgMusic.paused;
+            musicBtn.classList.toggle("playing", playing);
+            musicBtn.setAttribute("aria-pressed", playing);
+            musicBtn.setAttribute("aria-label", playing ? "Tắt nhạc" : "Bật nhạc");
+        }
+        bgMusic.addEventListener("play", syncMusicBtn);
+        bgMusic.addEventListener("pause", syncMusicBtn);
+        bgMusic.addEventListener("error", () => { musicBtn.hidden = true; });
+
+        // Bị chặn tự phát → hiện màn chào, người xem bấm "Vào trang" là nhạc bật
+        const splash = document.getElementById("xmasSplash");
+        function closeSplash() {
+            splash.classList.add("hide");
+            document.body.style.overflow = "";
+            setTimeout(() => { splash.hidden = true; }, 500);
+        }
+        document.getElementById("xmasEnter").addEventListener("click", () => {
+            bgMusic.play().catch(() => { });
+            sessionStorage.removeItem("musicMuted");
+            closeSplash();
+        });
+        document.getElementById("xmasSkip").addEventListener("click", () => {
+            sessionStorage.setItem("musicMuted", "1");
+            closeSplash();
+        });
+
+        function showSplash() {
+            if (!splash.hidden || !bgMusic.paused || sessionStorage.getItem("musicMuted") === "1") return;
+            splash.hidden = false;
+            document.body.style.overflow = "hidden";
+            document.getElementById("xmasEnter").focus({ preventScroll: true });
+        }
+        if (sessionStorage.getItem("musicMuted") !== "1") {
+            bgMusic.play().catch((err) => {
+                if (err.name === "NotAllowedError") showSplash(); // bị chặn tự phát
+            });
+            // Phòng khi trình duyệt không báo lỗi mà cũng không phát: sau 1.5s vẫn im thì hiện màn chào
+            setTimeout(() => { if (bgMusic.paused && !bgMusic.error) showSplash(); }, 1500);
+        }
+
+        musicBtn.addEventListener("click", () => {
+            if (bgMusic.paused) {
+                bgMusic.play().catch(() => { });
+                sessionStorage.removeItem("musicMuted");
+            } else {
+                bgMusic.pause();
+                sessionStorage.setItem("musicMuted", "1");
+            }
+        });
     </script>
 </body>
 

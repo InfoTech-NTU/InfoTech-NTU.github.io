@@ -1,0 +1,85 @@
+/* ================= HIỆU ỨNG GIÁNG SINH =================
+   Hết mùa: xóa 2 dòng nạp christmas.css và christmas.js trong index.html */
+:root {
+    --santa-hat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 48'%3E%3Cpath fill='%23d62839' d='M9 36C11 17 25 4 40 7c11 2 17 11 19 21-8-5-13-3-12 8Z'/%3E%3Cpath fill='%23a81d2c' d='M59 28c-8-5-13-3-12 8h-7c-1-13 7-17 19-8Z'/%3E%3Crect x='3' y='33' width='50' height='12' rx='6' fill='%23fff' stroke='%23c9d8ea'/%3E%3Ccircle cx='58' cy='29' r='6.5' fill='%23fff' stroke='%23c9d8ea'/%3E%3C/svg%3E");
+}
+
+/* ---------- Tuyết rơi (vẽ trong christmas.js) ---------- */
+.snow-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1500;
+    pointer-events: none;
+}
+
+/* ---------- Mũ Noel: logo, nút nhạc, màn chào ---------- */
+.brand, .hero-logo { position: relative; }
+.brand::before,
+.hero-logo::before,
+.music-toggle::before,
+.xmas-card::before {
+    content: "";
+    position: absolute;
+    background: var(--santa-hat) center / contain no-repeat;
+    pointer-events: none;
+}
+.brand::before { width: 28px; height: 21px; top: -7px; left: -9px; transform: rotate(-33deg); }
+.hero-logo::before { z-index: 1; width: 48px; height: 35px; top: calc(50% - 52px); left: -12px; transform: rotate(-33deg); }
+.music-toggle::before { width: 34px; height: 25px; top: -14px; left: -5px; transform: rotate(-14deg); }
+.xmas-card::before { width: 88px; height: 64px; top: -40px; left: -24px; transform: rotate(-16deg); }
+
+/* ---------- Cây thông nhỏ bên phải nút "Xem hoạt động" ---------- */
+.hero .d-flex.reveal.d3::after {
+    content: "";
+    align-self: center;
+    width: 43px;
+    height: 54px;
+    margin-right: -59px; /* không chiếm chỗ, để cây không bị rớt xuống dòng riêng */
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 76'%3E%3Cpath fill='%238a5a34' d='M25 62h10v12H25z'/%3E%3Cpath fill='%231d8a4e' d='M30 32 56 64H4Z'/%3E%3Cpath fill='%2326a35e' d='M30 20 51 48H9Z'/%3E%3Cpath fill='%2334bd70' d='M30 8 45 31H15Z'/%3E%3Cpath fill='%23fec503' d='m30 0 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z'/%3E%3Ccircle cx='25' cy='28' r='3' fill='%23e63946'/%3E%3Ccircle cx='38' cy='41' r='3' fill='%23fec503'/%3E%3Ccircle cx='21' cy='44' r='3' fill='%23fff'/%3E%3Ccircle cx='17' cy='59' r='3' fill='%23fec503'/%3E%3Ccircle cx='32' cy='56' r='3' fill='%23e63946'/%3E%3Ccircle cx='45' cy='59' r='3' fill='%23fff'/%3E%3C/svg%3E") center / contain no-repeat;
+    pointer-events: none;
+}
+
+/* Cỡ này 2 nút vừa kín hàng, không còn chỗ cho cây */
+@media (min-width: 440px) and (max-width: 520px) {
+    .hero .d-flex.reveal.d3::after { display: none; }
+}
+
+/* Giữ đúng màu đồ trang trí khi trình duyệt tự bật nền tối */
+.brand::before,
+.hero-logo::before,
+.music-toggle::before,
+.xmas-card::before,
+.hero .d-flex.reveal.d3::after,
+.xmas-lights { color-scheme: only light; }
+
+/* ---------- Dây đèn dưới header ---------- */
+.xmas-lights {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 26px;
+    overflow: hidden;
+    pointer-events: none;
+}
+.xmas-lights::before,
+.xmas-lights::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-repeat: repeat-x;
+    background-size: 160px 26px;
+    animation: xmasTwinkle 1.8s ease-in-out infinite;
+}
+/* Lớp 1: bóng đỏ, xanh lá */
+.xmas-lights::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 26'%3E%3Cellipse cx='20' cy='16' rx='4' ry='6' fill='%23e63946'/%3E%3Cellipse cx='100' cy='16' rx='4' ry='6' fill='%232fbf71'/%3E%3C/svg%3E"); }
+/* Lớp 2: bóng vàng, xanh dương, nháy lệch nhịp */
+.xmas-lights::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 26'%3E%3Cellipse cx='60' cy='16' rx='4' ry='6' fill='%23fec503'/%3E%3Cellipse cx='140' cy='16' rx='4' ry='6' fill='%234cb8f5'/%3E%3C/svg%3E"); animation-delay: -.9s; }
+.xmas-lights { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 26'%3E%3Cpath d='M0 1Q20 14 40 1Q60 14 80 1Q100 14 120 1Q140 14 160 1' fill='none' stroke='%235c7898' stroke-width='1.5'/%3E%3Cpath d='M18 7h4v4h-4zM58 7h4v4h-4zM98 7h4v4h-4zM138 7h4v4h-4z' fill='%235c7898'/%3E%3C/svg%3E") 0 0 / 160px 26px repeat-x; }
+@keyframes xmasTwinkle { 50% { opacity: .3; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .xmas-lights::before, .xmas-lights::after { animation: none; }
+}

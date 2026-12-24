@@ -126,6 +126,8 @@ h1, h2, h3, .display-title {
     color: var(--navy) !important;
 }
 .brand-logo { width: 42px; height: auto; flex-shrink: 0; }
+/* Giữ nguyên màu logo khi trình duyệt tự chuyển trang sang nền tối */
+.brand-logo, .hero-logo svg { color-scheme: only light; }
 .text-accent { color: var(--accent) !important; }
 .brand small { color: var(--accent-dark); font-weight: 800; }
 
@@ -926,4 +928,116 @@ h1, h2, h3, .display-title {
 @media (max-width: 575.98px) {
     /* Nút email ở mục Liên hệ: cho xuống dòng thay vì tràn khung */
     .btn-ghost { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
+}
+
+/* ---------- Nút bật/tắt nhạc nền ---------- */
+.music-toggle {
+    position: fixed;
+    z-index: 1900;
+    right: 20px;
+    bottom: 20px;
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    font-size: 1.15rem;
+    box-shadow: 0 8px 22px rgba(15, 42, 82, 0.3);
+    transition: transform .25s, background-color .25s;
+}
+.music-toggle[hidden] { display: none; }
+.music-toggle:hover { transform: translateY(-3px); background: var(--navy-light); }
+.music-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.music-toggle .music-eq { display: none; align-items: flex-end; gap: 3px; height: 16px; }
+.music-toggle .music-eq span { width: 3px; background: var(--accent); border-radius: 2px; animation: musicEq 0.9s ease-in-out infinite; }
+.music-toggle .music-eq span:nth-child(2) { animation-delay: -.3s; }
+.music-toggle .music-eq span:nth-child(3) { animation-delay: -.6s; }
+.music-toggle.playing i { display: none; }
+.music-toggle.playing .music-eq { display: inline-flex; }
+/* Gạch chéo khi đang tắt */
+.music-toggle:not(.playing)::after {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 2px;
+    background: #fff;
+    border-radius: 2px;
+    transform: rotate(-45deg);
+}
+@keyframes musicEq {
+    0%, 100% { height: 4px; }
+    50% { height: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .music-toggle .music-eq span { animation: none; height: 10px; }
+}
+@media (max-width: 575.98px) {
+    .music-toggle { right: 14px; bottom: 14px; width: 44px; height: 44px; }
+}
+
+/* ---------- Màn chào Giáng sinh ---------- */
+.xmas-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(10, 30, 65, 0.88);
+    backdrop-filter: blur(6px);
+    transition: opacity .5s ease;
+}
+.xmas-splash[hidden] { display: none; }
+.xmas-splash.hide { opacity: 0; pointer-events: none; }
+.xmas-card {
+    position: relative;
+    z-index: 1;
+    max-width: 420px;
+    width: 100%;
+    padding: 40px 32px 28px;
+    text-align: center;
+    color: #fff;
+    background: var(--navy);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    animation: xmasPop .5s ease both;
+}
+.xmas-icon { display: block; font-size: 3.2rem; line-height: 1; margin-bottom: 14px; }
+.xmas-card h2 { font-size: 2rem; margin-bottom: 10px; color: #fff; }
+.xmas-card p { color: rgba(255, 255, 255, 0.8); margin-bottom: 26px; line-height: 1.6; }
+.xmas-enter { width: 100%; justify-content: center; }
+.xmas-skip {
+    margin-top: 14px;
+    background: none;
+    border: 0;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: .85rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.xmas-skip:hover { color: #fff; }
+/* Tuyết rơi bằng background, không cần ảnh */
+.xmas-snow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+        radial-gradient(2px 2px at 90px 120px, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(3px 3px at 160px 60px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 220px 170px, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(2.5px 2.5px at 50px 200px, #fff, transparent);
+    background-size: 250px 250px;
+    animation: xmasSnow 12s linear infinite;
+    opacity: .7;
+}
+@keyframes xmasSnow { to { background-position: 60px 500px; } }
+@keyframes xmasPop { from { opacity: 0; transform: translateY(16px) scale(.96); } }
+@media (prefers-reduced-motion: reduce) {
+    .xmas-snow, .xmas-card { animation: none; }
 }
